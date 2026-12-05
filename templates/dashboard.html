@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <style>
+    body { font-family:'Segoe UI',Arial,sans-serif; background:#0b1f33; display:flex; align-items:center; justify-content:center; height:100vh; margin:0; }
+    .card { background:#fff; padding:40px; border-radius:16px; width:420px; box-shadow:0 20px 50px rgba(0,0,0,.3); }
+    h1 { color:#14532d; font-size:24px; margin:0 0 4px; }
+    .sub { color:#6b8577; font-size:14px; margin-bottom:24px; }
+    .row { padding:12px 0; border-bottom:1px solid #eef3f0; font-size:14px; }
+    .row b { color:#2f4a3a; }
+    .hash { font-family:monospace; color:#999; font-size:12px; word-break:break-all; }
+    .tag { display:inline-block; font-size:11px; padding:2px 8px; border-radius:20px; margin-left:6px; }
+    .enc { background:#fef3c7; color:#92400e; }
+    .dec { background:#d1fae5; color:#065f46; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>👋 Welcome, {{ user.first_name }}!</h1>
+    <p class="sub">You're logged in securely 🔐</p>
+
+    <div class="row"><b>Name:</b> {{ user.first_name }} {{ user.last_name }}</div>
+    <div class="row"><b>Email:</b> {{ user.email }}</div>
+    <div class="row"><b>Phone:</b> {{ phone }} <span class="tag dec">decrypted 🔓</span></div>
+    <div class="row"><b>Stored password:</b><br><span class="hash">{{ user.password[:45] }}...</span> <span class="tag enc">hashed 🔒</span></div>
+  </div>
+</body>
+</html>

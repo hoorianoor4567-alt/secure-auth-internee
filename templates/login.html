@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Secure Auth — Login</title>
+  <style>
+    body { font-family:'Segoe UI',Arial,sans-serif; background:#0b1f33; display:flex; align-items:center; justify-content:center; height:100vh; margin:0; }
+    .card { background:#fff; padding:40px; border-radius:16px; width:340px; box-shadow:0 20px 50px rgba(0,0,0,.3); }
+    h1 { text-align:center; color:#14532d; font-size:22px; margin:0; }
+    .sub { text-align:center; color:#6b8577; font-size:14px; margin:6px 0 24px; }
+    label { font-size:13px; color:#2f4a3a; font-weight:600; }
+    input { width:100%; padding:12px; margin:6px 0 16px; border:1.5px solid #cfe5d8; border-radius:8px; box-sizing:border-box; }
+    button { width:100%; padding:12px; background:#16a34a; color:#fff; border:none; border-radius:8px; font-size:15px; font-weight:600; cursor:pointer; }
+    button:hover { background:#15803d; }
+    .msg { text-align:center; margin-top:16px; font-size:14px; font-weight:600; }
+    .divider { text-align:center; color:#9ab; font-size:12px; margin:18px 0; }
+    .google-btn { display:flex; align-items:center; justify-content:center; gap:8px; padding:11px; border:1.5px solid #dcdcdc; border-radius:8px; text-decoration:none; color:#333; font-size:14px; font-weight:600; }
+    .google-btn:hover { background:#f7f7f7; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🔐 Secure Auth</h1>
+    <p class="sub">Sign in to your account</p>
+    <form method="POST" action="/login">
+      <label>Email</label>
+      <input type="email" name="email" placeholder="you@example.com" required>
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Your password" required>
+      <button type="submit">Sign In</button>
+    </form>
+    <div class="divider">— or —</div>
+    <a href="/login/google" class="google-btn">🌐 Continue with Google</a>
+    {% if message %}
+      <p class="msg">{{ message }}</p>
+    {% endif %}
+  </div>
+</body>
+</html>

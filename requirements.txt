@@ -1,0 +1,8 @@
+Flask
+Werkzeug
+cryptography
+pyotp
+qrcode[pil]
+Authlib
+python-dotenv
+requests
